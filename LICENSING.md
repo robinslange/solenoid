@@ -7,13 +7,13 @@ This repository is split by license. Code that runs the Solenoid server is sourc
 | `worker/` | FSL-1.1-ALv2 | The server |
 | `testing/` | FSL-1.1-ALv2 | `@solenoid.systems/testing` bundles the server's request handler and ledger |
 | `e2e/` | FSL-1.1-ALv2 | It drives the server, and holds the proof tests, the race recorder and the canary |
-| `docs/superpowers/` | FSL-1.1-ALv2 | The design specs and plans contain the server's source |
+| `docs/omit/` | FSL-1.1-ALv2 | The design specs and plans contain the server's source |
 | `sdk/` | MIT | Client |
 | `cli/` | MIT | Client |
 | `mcp/` | MIT | Client |
 | `contract/` | MIT | Client-side scenarios written against the SDK |
 | `site/` | MIT | solenoid.systems |
-| `docs/` | MIT | Documentation, except `docs/superpowers/` |
+| `docs/` | MIT | Documentation, except `docs/omit/` |
 | `site/public/fonts/` | SIL Open Font License 1.1 | Archivo and JetBrains Mono; the license texts ship beside the fonts |
 | `scripts/`, `.github/` and the files at the root | MIT | Repository tooling and documentation |
 

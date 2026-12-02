@@ -1,6 +1,6 @@
 # Solenoid Plan 2: Email Recovery and MCP Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use omit:subagent-driven-development (recommended) or omit:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Let a tenant attach a recovery email and get its admin key back by email, and ship `@solenoid.systems/mcp` 2.0.0 as a thin, dependency-free MCP server over the SDK.
 
@@ -16,7 +16,7 @@
 - Resend's HTTP API, reached with a plain `fetch`.
 - Stryker, per package.
 
-**Spec:** `docs/superpowers/specs/2026-09-24-solenoid-governance-design.md`. Its sections "Signup and recovery", "CLI", "MCP", "Testing" and "Migration" are the ones this plan implements. Plan 1's record of rulings is `docs/superpowers/plans/2026-09-24-solenoid-core.record.md`.
+**Spec:** `docs/omit/specs/2026-09-24-solenoid-governance-design.md`. Its sections "Signup and recovery", "CLI", "MCP", "Testing" and "Migration" are the ones this plan implements. Plan 1's record of rulings is `docs/omit/plans/2026-09-24-solenoid-core.record.md`.
 
 ## Global Constraints
 
@@ -1996,7 +1996,7 @@ git commit -m "Ship @solenoid.systems/mcp 2.0.0 over the SDK"
 - Modify:
   - `sdk/README.md` and `sdk/llms.txt`: a Recovery section, and `outbox`/`mailDown` in Testing.
   - `README.md`: in Deploy, the `RESEND_API_KEY` secret, `MAIL_FROM`, and the ops tenant's recovery limits.
-  - `docs/superpowers/specs/2026-09-24-solenoid-governance-design.md`: the Errors table, Signup and recovery, and MCP.
+  - `docs/omit/specs/2026-09-24-solenoid-governance-design.md`: the Errors table, Signup and recovery, and MCP.
 - Create: `mcp/README.md`
 
 - [ ] **Step 1: Amend the spec** (these are the decisions at the top of this plan, stated as spec text):

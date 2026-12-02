@@ -1,6 +1,6 @@
 # Solenoid runbook
 
-Limits and signed receipts for the actions AI agents take. Design: docs/superpowers/specs/2026-09-24-solenoid-governance-design.md.
+Limits and signed receipts for the actions AI agents take. Design: docs/omit/specs/2026-09-24-solenoid-governance-design.md.
 
 ## Deploy
 

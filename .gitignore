@@ -9,3 +9,4 @@ reports/
 !site/test/dist/
 .superpowers/
 .scrub-patterns
+.omit/

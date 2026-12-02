@@ -1,6 +1,6 @@
 # Solenoid Plan 3a: Go Live Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use omit:subagent-driven-development (recommended) or omit:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship the last code the product needs (the testing-package split, the privacy fixes, Stripe billing and `solenoid upgrade`), build the new solenoid.systems site, then open the repository, publish to npm, go live on Stripe and cut the site over.
 
@@ -16,7 +16,7 @@
 - Stripe's REST API over plain `fetch` (form-encoded), webhook signatures checked with WebCrypto.
 - Astro 5, Tailwind 3, `@astrojs/sitemap`, `@tailwindcss/typography`, pixi.js, Shiki (built into Astro), parse5, github-slugger, Playwright (on demand only), wrangler.
 
-**Spec:** `docs/superpowers/specs/2026-09-29-solenoid-site-design.md` is binding. It amends `docs/superpowers/specs/2026-09-24-solenoid-governance-design.md` (where they differ, the site spec wins for billing, the site and launch). The copy brief is `docs/copy/brief.md`, updated in Task 5. The spec's two cold reviews are `docs/superpowers/specs/2026-09-29-solenoid-site-design.review.md`. The execution record is `docs/superpowers/plans/2026-09-30-solenoid-go-live.record.md`, started in Task 0.
+**Spec:** `docs/omit/specs/2026-09-29-solenoid-site-design.md` is binding. It amends `docs/omit/specs/2026-09-24-solenoid-governance-design.md` (where they differ, the site spec wins for billing, the site and launch). The copy brief is `docs/copy/brief.md`, updated in Task 5. The spec's two cold reviews are `docs/omit/specs/2026-09-29-solenoid-site-design.review.md`. The execution record is `docs/omit/plans/2026-09-30-solenoid-go-live.record.md`, started in Task 0.
 
 ## Global Constraints
 
@@ -40,7 +40,7 @@
 - `node file.ts` (the race recorder, the canary) needs Node 23.6 or later for type stripping. This machine runs Node 26.
 
 **Licensing (spec, Licensing)**
-- `FSL-1.1-ALv2`: `worker/`, `testing/`, `e2e/`, `docs/superpowers/`. MIT: `sdk/`, `cli/`, `mcp/`, `contract/`, `site/`, the rest of `docs/`, root files. SIL OFL 1.1: `site/public/fonts/`.
+- `FSL-1.1-ALv2`: `worker/`, `testing/`, `e2e/`, `docs/omit/`. MIT: `sdk/`, `cli/`, `mcp/`, `contract/`, `site/`, the rest of `docs/`, root files. SIL OFL 1.1: `site/public/fonts/`.
 - The SPDX identifier is `FSL-1.1-ALv2` everywhere. The licensor is "Robin Lange, trading as omit". The Worker is "source-available" and never "open source".
 
 **Product facts the copy and tests use (spec and brief, verbatim)**
@@ -139,7 +139,7 @@ Tasks 0 to 14 are launch step 1 ("All Plan 3a code lands"). Order B (Task 0) mov
 Spec: Launch order step 0; Billing, "The key's scope". Nothing here writes to Stripe except the test-mode restricted key, which step 2 needs. Robin's hands are needed at the dashboard; this is not a stop.
 
 **Files:**
-- Create: `docs/superpowers/plans/2026-09-30-solenoid-go-live.record.md`
+- Create: `docs/omit/plans/2026-09-30-solenoid-go-live.record.md`
 
 - [ ] **Step 1: Read the activation state.** Ask Robin to open the Stripe dashboard in live mode. If the home page offers "Activate payments" or Settings → Business shows unfinished details, the account is not activated. Record exactly what it shows.
   - **Activated:** Order A. Steps run 1 to 10 as written.
@@ -151,7 +151,7 @@ Spec: Launch order step 0; Billing, "The key's scope". Nothing here writes to St
   - **The editor allows exactly these four:** Robin creates it as "solenoid-worker (test)" and stores it without printing it: `read -rs K && op item edit 'Solenoid Worker secrets' "STRIPE_TEST_SECRET_KEY[concealed]=$K"; unset K`. Record "scoped to the four permissions".
   - **The editor forces more:** Robin creates the narrowest key the editor allows that still covers the four, stores it the same way, and tells the controller the extra permissions. Record them in the record file now; Task 5 writes them into `docs/runbook.md`.
 
-- [ ] **Step 3: Start the record.** Write `docs/superpowers/plans/2026-09-30-solenoid-go-live.record.md`:
+- [ ] **Step 3: Start the record.** Write `docs/omit/plans/2026-09-30-solenoid-go-live.record.md`:
 ```markdown
 # Plan 3a execution record
 
@@ -162,7 +162,7 @@ Spec: Launch order step 0; Billing, "The key's scope". Nothing here writes to St
 
 - [ ] **Step 4: Commit**
 ```bash
-git add docs/superpowers/plans/2026-09-30-solenoid-go-live.record.md
+git add docs/omit/plans/2026-09-30-solenoid-go-live.record.md
 git commit -m "Record Stripe's activation state and the restricted key's scope"
 ```
 
@@ -3387,7 +3387,7 @@ Expected: PASS, the receipt test included.
 
 - [ ] **Step 7: Commit**
 ```bash
-git add site/scripts/capture-receipt.mjs site/test/capture-receipt.test.ts site/test/receipt.test.ts site/src/data/receipt.json site/src/data/keys.json docs/superpowers/plans/2026-09-30-solenoid-go-live.record.md
+git add site/scripts/capture-receipt.mjs site/test/capture-receipt.test.ts site/test/receipt.test.ts site/src/data/receipt.json site/src/data/keys.json docs/omit/plans/2026-09-30-solenoid-go-live.record.md
 git commit -m "Save a production demo receipt and the public keys, and verify them offline in a test"
 ```
 
@@ -4307,7 +4307,7 @@ Expected: PASS, the route test included. If a fixture path has no rule and no pa
 
 - [ ] **Step 7: Commit**
 ```bash
-git add site/wrangler.jsonc site/public site/scripts site/test docs/superpowers/plans/2026-09-30-solenoid-go-live.record.md
+git add site/wrangler.jsonc site/public site/scripts site/test docs/omit/plans/2026-09-30-solenoid-go-live.record.md
 git commit -m "Serve the site as an assets-only Worker, and redirect every old path to a page that answers"
 ```
 
@@ -4319,7 +4319,7 @@ Spec: Licensing (all of it); Launch order step 1 (`SECURITY.md`, `.superpowers/`
 
 **Files:**
 - Create:
-  - FSL-1.1-ALv2: `worker/LICENSE`, `testing/LICENSE`, `e2e/LICENSE`, `docs/superpowers/LICENSE`
+  - FSL-1.1-ALv2: `worker/LICENSE`, `testing/LICENSE`, `e2e/LICENSE`, `docs/omit/LICENSE`
   - MIT: `sdk/LICENSE`, `cli/LICENSE`, `mcp/LICENSE`, `contract/LICENSE`, `site/LICENSE`, `docs/LICENSE`
   - `LICENSING.md`, `SECURITY.md`, `scripts/scrub-check.mjs`, `e2e/test/licensing.test.ts`, `e2e/test/scrub-check.test.ts`
 - Modify: `worker/package.json` and `e2e/package.json` (`"license"`), `sdk/package.json`, `cli/package.json`, `mcp/package.json`, `testing/package.json` (`repository`, `homepage`, `bugs`), `.gitignore` (`.superpowers/` and `.scrub-patterns`), `lefthook.yml` (the scrub command)
@@ -4338,7 +4338,7 @@ import { describe, expect, it } from 'vitest'
 const repo = (p: string) => resolve(__dirname, '../..', p)
 const read = (p: string) => readFileSync(repo(p), 'utf8')
 const pkg = (d: string) => JSON.parse(read(`${d}/package.json`)) as Record<string, any>
-const FSL = ['worker', 'testing', 'e2e', 'docs/superpowers']
+const FSL = ['worker', 'testing', 'e2e', 'docs/omit']
 const MIT = ['sdk', 'cli', 'mcp', 'contract', 'site', 'docs']
 
 describe('the license split', () => {
@@ -4430,7 +4430,7 @@ FSL (the fsl.software template, filled in):
 ```bash
 curl -s https://fsl.software/FSL-1.1-ALv2.template.md | sed 's/\${year}/2026/; s/\${licensor name}/Robin Lange, trading as omit/' > /tmp/solenoid-FSL
 head -9 /tmp/solenoid-FSL
-for d in worker testing e2e docs/superpowers; do cp /tmp/solenoid-FSL "$d/LICENSE"; done
+for d in worker testing e2e docs/omit; do cp /tmp/solenoid-FSL "$d/LICENSE"; done
 rm /tmp/solenoid-FSL
 ```
 Expected from `head`: the heading, `FSL-1.1-ALv2`, and `Copyright 2026 Robin Lange, trading as omit`.
@@ -4471,13 +4471,13 @@ This repository is split by license. Code that runs the Solenoid server is sourc
 | `worker/` | FSL-1.1-ALv2 | The server |
 | `testing/` | FSL-1.1-ALv2 | `@solenoid.systems/testing` bundles the server's request handler and ledger |
 | `e2e/` | FSL-1.1-ALv2 | It drives the server, and holds the proof tests, the race recorder and the canary |
-| `docs/superpowers/` | FSL-1.1-ALv2 | The design specs and plans contain the server's source |
+| `docs/omit/` | FSL-1.1-ALv2 | The design specs and plans contain the server's source |
 | `sdk/` | MIT | Client |
 | `cli/` | MIT | Client |
 | `mcp/` | MIT | Client |
 | `contract/` | MIT | Client-side scenarios written against the SDK |
 | `site/` | MIT | solenoid.systems |
-| `docs/` | MIT | Documentation, except `docs/superpowers/` |
+| `docs/` | MIT | Documentation, except `docs/omit/` |
 | `site/public/fonts/` | SIL Open Font License 1.1 | Archivo and JetBrains Mono; the license texts ship beside the fonts |
 | `scripts/`, `.github/` and the files at the root | MIT | Repository tooling and documentation |
 
@@ -4552,7 +4552,7 @@ Expected: PASS.
 
 - [ ] **Step 5: Commit**
 ```bash
-git add worker/LICENSE testing/LICENSE e2e/LICENSE docs/superpowers/LICENSE sdk/LICENSE cli/LICENSE mcp/LICENSE contract/LICENSE site/LICENSE docs/LICENSE LICENSING.md SECURITY.md scripts .gitignore lefthook.yml worker/package.json e2e/package.json sdk/package.json cli/package.json mcp/package.json testing/package.json e2e/test/licensing.test.ts e2e/test/scrub-check.test.ts
+git add worker/LICENSE testing/LICENSE e2e/LICENSE docs/omit/LICENSE sdk/LICENSE cli/LICENSE mcp/LICENSE contract/LICENSE site/LICENSE docs/LICENSE LICENSING.md SECURITY.md scripts .gitignore lefthook.yml worker/package.json e2e/package.json sdk/package.json cli/package.json mcp/package.json testing/package.json e2e/test/licensing.test.ts e2e/test/scrub-check.test.ts
 git commit -m "License the server FSL-1.1-ALv2 and the clients MIT, map the split in LICENSING.md, and add SECURITY.md"
 ```
 
@@ -5003,7 +5003,7 @@ Spec: Decisions, "Contacts"; Launch order step 1. The forwarding target is never
   - Every grade file named in Tasks 4, 5, 9 and 10 exists under `docs/copy/grades/`.
 - [ ] **Step 4: Commit the record**
 ```bash
-git add docs/superpowers/plans/2026-09-30-solenoid-go-live.record.md
+git add docs/omit/plans/2026-09-30-solenoid-go-live.record.md
 git commit -m "Record the step-1 checks for Plan 3a"
 ```
 
@@ -5065,7 +5065,7 @@ stripe post /v1/checkout/sessions -d mode=subscription -d "line_items[0][price]=
 
 - [ ] **Step 8: Correct the runbook** if any command or value differed, and commit it with the record:
 ```bash
-git add docs/runbook.md docs/superpowers/plans/2026-09-30-solenoid-go-live.record.md
+git add docs/runbook.md docs/omit/plans/2026-09-30-solenoid-go-live.record.md
 git commit -m "Record Stripe test mode end to end"
 ```
 
@@ -5092,7 +5092,7 @@ curl -s -X POST https://api.solenoid.systems/billing/checkout -H "authorization:
   Expect `200`, then `{"error":"billing_unavailable"}` twice.
 - [ ] **Step 3: Fix the date in the privacy row.** If the deploy date is not 30 September 2026, change the salted-hash row's date in `site/src/pages/privacy.astro` to the deploy date (a truth fix inside a graded unit: a controller line-check against the record, as in Plan 1's record), and commit it with the record:
 ```bash
-git add site/src/pages/privacy.astro docs/superpowers/plans/2026-09-30-solenoid-go-live.record.md
+git add site/src/pages/privacy.astro docs/omit/plans/2026-09-30-solenoid-go-live.record.md
 git commit -m "Record the API deploy with billing routes, the salted hash and the alarm"
 ```
 
@@ -5100,7 +5100,7 @@ git commit -m "Record the API deploy with billing routes, the salted hash and th
 
 ### Task 18: Launch step 4: prepare the public tree (CONTROLLER-RUN), then STOP FOR ROBIN
 
-Spec: Launch order step 4; Licensing, "The lawyer glance". Every file in the tree is scrubbed, `docs/superpowers/**` included, because the plans, records and reviews go public as part of the trust story.
+Spec: Launch order step 4; Licensing, "The lawyer glance". Every file in the tree is scrubbed, `docs/omit/**` included, because the plans, records and reviews go public as part of the trust story.
 
 - [ ] **Step 1: Find the personal data.** Write the five patterns listed in the spec's step 4 (the mail user name, which also names the `workers.dev` subdomain; the mail provider's domain; Robin's tenant ID; the macOS home-directory prefix; the vault path) one per line into `.scrub-patterns` at the repository root. It is git-ignored (Task 12), so the patterns never enter the repository, and from now on lefthook refuses any commit that brings one back (Decision 21). Check it stays out: `git check-ignore .scrub-patterns` prints the name. Append the test-mode Stripe IDs from Task 16 too, each 1Password field whose name starts `STRIPE_TEST_` except the key itself, so none can reach the public snapshot. Then:
 ```bash
@@ -5108,7 +5108,7 @@ node scripts/scrub-check.mjs --from .scrub-patterns
 ```
 - [ ] **Step 2: Replace each hit** with a placeholder that keeps the sentence true: the tenant ID becomes `<tenant>`, the address becomes `<you>@example.com`, the subdomain becomes `<account>.workers.dev`, a home-directory path becomes `~/…` or a repository-relative path, and the vault path becomes `<vault>`. The check reads the index, so stage the replacements (`git add -u`) and re-run it until it prints `no tracked file contains any of the <n> patterns`.
 - [ ] **Step 3: Scan for secrets and read by hand.** Install gitleaks if it is missing (`brew install gitleaks`). Run `gitleaks dir . --redact` on gitleaks 8.19 or later, or `gitleaks detect --no-git --source . --redact` on older versions. Resolve every finding. Then read `docs/` by hand for other personal data: employers, private addresses, other people's names or emails, private IP addresses, and account or tenant IDs other than the public demo account's. The site's own name and the licensor name stay.
-- [ ] **Step 4: The lawyer glance.** Robin takes to his lawyer: the FSL-1.1-ALv2 notice with the licensor "Robin Lange, trading as omit", `LICENSING.md`, the split (server and `@solenoid.systems/testing` FSL, clients MIT, `docs/superpowers/` FSL, fonts OFL), and the MIT texts. Record the outcome; apply any change the lawyer asks for, and re-run the tests it touches.
+- [ ] **Step 4: The lawyer glance.** Robin takes to his lawyer: the FSL-1.1-ALv2 notice with the licensor "Robin Lange, trading as omit", `LICENSING.md`, the split (server and `@solenoid.systems/testing` FSL, clients MIT, `docs/omit/` FSL, fonts OFL), and the MIT texts. Record the outcome; apply any change the lawyer asks for, and re-run the tests it touches.
 - [ ] **Step 5: Run everything and commit the scrub to the private repository**
 ```bash
 unset SOLENOID_KEY SOLENOID_API && pnpm test && chmod +x cli/dist/solenoid.mjs
@@ -5216,7 +5216,7 @@ stripe post /v1/webhook_endpoints --live --api-key "$(op read 'op://Personal/Sol
 - [ ] **Step 6: One live upgrade and cancellation.** Robin runs `npx @solenoid.systems/cli upgrade` on a real account of his, pays $29 USD, then runs `upgrade` again and cancels in the billing portal. Check that the webhook delivery shows `200` in the Stripe dashboard, that `solenoid upgrade` on his account now prints the portal link (so `meta.plan` is `pro`), that the attach-code email reached the address he paid with, and that the subscription shows "cancels at period end". If Robin wants the charge back, he refunds it in the dashboard and the controller ends the subscription now (`stripe delete /v1/subscriptions/<sub_id> --live --api-key …`); then check the deleted event answered `200` and his account is free again.
 - [ ] **Step 7: Clean up and record.** Delete `STRIPE_LIVE_SETUP_KEY` from the item (`op item edit 'Solenoid Worker secrets' 'STRIPE_LIVE_SETUP_KEY[delete]'`) and ask Robin to roll that key in the dashboard. Robin's live customer and subscription IDs go into `.scrub-patterns` too. The record says that each live object exists and where its ID is kept; no ID is written in it.
 ```bash
-git add docs/superpowers/plans/2026-09-30-solenoid-go-live.record.md site docs/copy/grades
+git add docs/omit/plans/2026-09-30-solenoid-go-live.record.md site docs/copy/grades
 git commit -m "Record Stripe live mode"
 git push origin main
 ```

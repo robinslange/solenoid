@@ -1,6 +1,6 @@
 # Solenoid Core (Plan 1) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use omit:subagent-driven-development (recommended) or omit:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build and deploy the Solenoid core: the TenantDO ledger behind `POST|PUT|GET /v1/{scope}` (including hold-and-settle and `warn_at`), derived keys and signup, the zero-dependency SDK, the CLI, and learning-loop's fetch budget and Verify spend running on it.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** TypeScript 5, Cloudflare Workers + Durable Objects (SQLite storage), wrangler 4, vitest 4 with `@cloudflare/vitest-pool-workers` 0.21, `@cloudflare/workers-types` 5.x, WebCrypto (HMAC-SHA256, SHA-256, Ed25519), esbuild (the SDK and CLI bundles only), Node 20+ `node:util.parseArgs`, pnpm 12 workspaces.
 
-**Spec:** `docs/superpowers/specs/2026-09-24-solenoid-governance-design.md`. **Copy brief:** `docs/copy/brief.md`. **Review this plan answers:** `docs/superpowers/plans/2026-09-24-solenoid-core.review.md`. All three are copied into the new repository in Task 1.
+**Spec:** `docs/omit/specs/2026-09-24-solenoid-governance-design.md`. **Copy brief:** `docs/copy/brief.md`. **Review this plan answers:** `docs/omit/plans/2026-09-24-solenoid-core.review.md`. All three are copied into the new repository in Task 1.
 
 This plan covers build steps 1–5 of the spec, a test-hardening phase (Tasks 17–21) and the domain move. Email recovery and MCP are Plan 2. The site, Stripe, retention pruning, the canary and teardown are Plan 3.
 
@@ -55,10 +55,10 @@ This plan covers build steps 1–5 of the spec, a test-hardening phase (Tasks 17
 - [ ] **Step 1: Create the repo and workspace**
 
 ```bash
-mkdir -p ~/dev/solenoid/{worker/src,worker/test,sdk,cli,docs/superpowers/specs,docs/superpowers/plans,docs/copy}
+mkdir -p ~/dev/solenoid/{worker/src,worker/test,sdk,cli,docs/omit/specs,docs/omit/plans,docs/copy}
 cd ~/dev/solenoid && git init -b main
-cp ~/dev/solenoid.systems/docs/superpowers/specs/2026-09-24-solenoid-governance-design.md docs/superpowers/specs/
-cp ~/dev/solenoid.systems/docs/superpowers/plans/2026-09-24-solenoid-core{,.review}.md docs/superpowers/plans/
+cp ~/dev/solenoid.systems/docs/omit/specs/2026-09-24-solenoid-governance-design.md docs/omit/specs/
+cp ~/dev/solenoid.systems/docs/omit/plans/2026-09-24-solenoid-core{,.review}.md docs/omit/plans/
 cp ~/dev/solenoid.systems/docs/copy/brief.md docs/copy/
 ```
 

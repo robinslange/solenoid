@@ -44,7 +44,7 @@ Success means:
 | `e2e/` | FSL-1.1-ALv2 | It drives the Worker, and it holds the proof tests and the race recorder |
 | `sdk/`, `cli/`, `mcp/` | MIT | Clients |
 | `contract/` | MIT | Client-side scenarios written against the SDK |
-| `docs/superpowers/` (specs, plans, records, reviews) | FSL-1.1-ALv2 | The plans contain the Worker's source, for example the full text of `worker/src/chain.ts` and `keys.ts` in the core plan |
+| `docs/omit/` (specs, plans, records, reviews) | FSL-1.1-ALv2 | The plans contain the Worker's source, for example the full text of `worker/src/chain.ts` and `keys.ts` in the core plan |
 | `site/`, the rest of `docs/`, root files | MIT | Site and documentation |
 | `site/public/fonts/` | SIL Open Font License 1.1 | Archivo and JetBrains Mono, carried over; the OFL text ships beside them |
 
@@ -53,7 +53,7 @@ Success means:
 - **The docs follow.** The Testing section of `sdk/README.md` and the matching lines of `sdk/llms.txt` change to `npm i -D @solenoid.systems/testing` and `import { testServer } from '@solenoid.systems/testing'`, and say that package is FSL. `testing/README.md` is new. All three are regraded (see Copy process).
 - **Identifier and terms.** The SPDX identifier is `FSL-1.1-ALv2` everywhere, including `"license"` in `worker/package.json` (which has none today) and `e2e/package.json`. Copy describes the license by its own terms, from the [fsl.software template](https://fsl.software/FSL-1.1-ALv2.template.md): anyone may use, change and redistribute the Worker for any purpose except a Competing Use, which is making it available to others in a commercial product or service that substitutes for it or offers substantially similar functionality. Internal use, non-commercial education and non-commercial research are permitted. Each version becomes Apache 2.0 on the second anniversary of its release. The Worker is called "source-available" and never "open source", because FSL is not an OSI license.
 - **Files.** Each directory in the table carries a `LICENSE`. The root gets `LICENSING.md`, which maps each directory to its license. There is no root `LICENSE`, so GitHub's sidebar shows no single license; that is accurate for a split repository.
-- **The lawyer glance** covers the licenses, the licensor name ("Robin Lange, trading as omit") in the FSL notice, `LICENSING.md`, this split and the FSL on `docs/superpowers/`. It happens inside step 4 of the launch order, before the repository becomes public.
+- **The lawyer glance** covers the licenses, the licensor name ("Robin Lange, trading as omit") in the FSL notice, `LICENSING.md`, this split and the FSL on `docs/omit/`. It happens inside step 4 of the launch order, before the repository becomes public.
 
 ## Architecture
 
@@ -301,7 +301,7 @@ The site's proofs link to the public repository and to npm, and `/pricing` sells
    - runs the draft `_redirects` under `wrangler dev` to see whether exact rules match a trailing slash (see Redirects).
 2. **Stripe in test mode.** Create the product, prices, meter and webhook in test mode, and run `solenoid upgrade` end to end against local `wrangler dev` with `stripe listen`: a real test Checkout, the webhook, pro marking, two meter reports that cover different `seq` ranges, the `409` portal URL, and cancellation with its final report. This also exercises the $0 graduated tier on the metered price.
 3. **Deploy the API Worker** with the billing routes, the salted hash and the alarm, and with no Stripe key or webhook secret, so `/billing/checkout` and `/billing/stripe` both answer 503.
-4. **Prepare the public tree.** Scrub personal data from every file in the tree, `docs/superpowers/**` included (the plans, their `.record.md` files and the reviews, which stay public as part of the trust story):
+4. **Prepare the public tree.** Scrub personal data from every file in the tree, `docs/omit/**` included (the plans, their `.record.md` files and the reviews, which stay public as part of the trust story):
    - `git grep` for five patterns kept in the git-ignored `.scrub-patterns`: the mail user name (which also names the `workers.dev` subdomain), the mail provider's domain, Robin's tenant ID, the macOS home-directory prefix and the vault path, replacing each with a placeholder such as `<tenant>` or `<account>.workers.dev`;
    - run gitleaks over the tree, and read `docs/` by hand for any other personal data;
    - get the lawyer glance on the licenses.
@@ -399,7 +399,7 @@ Plan 3b, later, first records the first known-good site version as the new rollb
 - N3 fixed: one alarm, due times in `meta`, the alarm set to the earliest; `testServer()` keeps lazy pruning; the alarm is tested under vitest-pool-workers.
 - N4 fixed: reports cover `seq` ranges after `meta.meter_seq`, the identifier names the range, and the period boundary and cancellation behaviour are stated.
 - N5 fixed: `409 already_pro` carries a portal URL the Worker creates, and the CLI prints it.
-- N6 fixed: `docs/superpowers/` is FSL; the rest of `docs/` stays MIT.
+- N6 fixed: `docs/omit/` is FSL; the rest of `docs/` stays MIT.
 - N7 fixed: `/billing/stripe` answers 503 with no webhook secret before reading the body, and `/billing/checkout` answers `503 billing_unavailable` with a CLI explanation.
 - N8 fixed: step 0 reads the activation state and picks order A (activate with `omit.nz`) or order B (cutover before live, "Pro opens soon").
 - m-N1 fixed: `/*` companions on every exact rule, plus a step-1 check.
