@@ -190,12 +190,12 @@ The spec's structure holds up: the site Worker, the single-source docs, and a si
 
 ### M8. Making the repo public publishes the owner's recovery email next to the production tenant ID. CONFIRMED
 
-- **Evidence:** `git log --all -p` shows `docs/superpowers/plans/2026-09-28-solenoid-recovery-mcp.record.md`: "Live smoke to <you>@example.com … confirmed the address for `<tenant>`", plus `recover … --tenant <tenant>`.
+- **Evidence:** `git log --all -p` shows `docs/omit/plans/2026-09-28-solenoid-recovery-mcp.record.md`: "Live smoke to <you>@example.com … confirmed the address for `<tenant>`", plus `recover … --tenant <tenant>`.
 - **Why it matters:** the governance spec (lines 212-213) accepts the risk that "someone who knows both the tenant ID and the recovery email can hold recovery closed". Publishing the history hands both to anyone.
 - **Fix:**
   - Add a pre-publication step to launch step 1: run gitleaks over all history and review it by hand for PII and tenant IDs.
   - Then either rewrite that file out of history or retire that tenant and email pairing (new tenant, or a different recovery address) before the flip.
-  - Consider whether `docs/superpowers/**` belongs in the public repo at all.
+  - Consider whether `docs/omit/**` belongs in the public repo at all.
 
 ### M9. The old repo's CI deploys the site as well as the API, and the guard is "never push". CONFIRMED
 
@@ -487,11 +487,11 @@ The eight deferred contradictions from round 1 are all settled in the spec.
 - The portal login link differs between test and live mode, and the spec gives it no source. The restricted key (:188, "limited to Checkout Sessions and meter events") can't create portal sessions either.
 - **Fix:** put the portal URL in the `409 already_pro` body, taken from a Worker var. Or name a single stable place, such as `/pricing`, and print that instead.
 
-**N6. `docs/` is MIT, and `docs/superpowers/plans/2026-09-24-solenoid-core.md` contains the Worker's source. CONFIRMED.**
+**N6. `docs/` is MIT, and `docs/omit/plans/2026-09-24-solenoid-core.md` contains the Worker's source. CONFIRMED.**
 - Spec :44 licenses `docs/` MIT.
 - That plan is 176 KB with 60 `ts` blocks, including the full text of `worker/src/chain.ts` (:554), `worker/src/keys.ts` (:1643) and `worker/src/tenant.ts` (:786, :823). The recovery-MCP plan has 38 more.
 - **What breaks:** this is B1's leak again, through `docs/`. Anyone can lift an earlier Worker from the plans under MIT.
-- **Fix:** license `docs/superpowers/` FSL-1.1-ALv2 in the table and in `LICENSING.md`, or leave the plans out of the public snapshot. Put it on the lawyer-glance list either way.
+- **Fix:** license `docs/omit/` FSL-1.1-ALv2 in the table and in `LICENSING.md`, or leave the plans out of the public snapshot. Put it on the lawyer-glance list either way.
 
 **N7. The webhook's behaviour with no secret set is unspecified between steps 3 and 7. SUSPECTED.**
 - Spec :184 gives `/billing/checkout` a 503 with no secrets. `/billing/stripe` (:186) gets nothing. Step 3 deploys the route to production with no webhook secret, and it stays that way until step 7.
@@ -538,7 +538,7 @@ Internal ones are N2, N5, m-N3, m-N4 and m-N7. With the brief, m-N10. With gover
 
 ### Governance-spec lines that now need a follow-up edit
 
-`docs/superpowers/specs/2026-09-24-solenoid-governance-design.md`:
+`docs/omit/specs/2026-09-24-solenoid-governance-design.md`:
 
 - **:74.** `POST /stripe/webhook` becomes `POST /billing/stripe`. Add `POST /billing/checkout`.
 - **:176.** "`sdk.verify(receipt)` checks the signature offline" becomes `verifyChain([receipt], keys)` with saved keys.

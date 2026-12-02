@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 const repo = (p: string) => resolve(__dirname, '../..', p)
 const read = (p: string) => readFileSync(repo(p), 'utf8')
 const pkg = (d: string) => JSON.parse(read(`${d}/package.json`)) as Record<string, any>
-const FSL = ['worker', 'testing', 'e2e', 'docs/superpowers']
+const FSL = ['worker', 'testing', 'e2e', 'docs/omit']
 const MIT = ['sdk', 'cli', 'mcp', 'contract', 'site', 'docs']
 
 describe('the license split', () => {
